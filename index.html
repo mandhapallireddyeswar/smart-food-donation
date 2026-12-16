@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Food Donation System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" onclick="showPage('home'); return false;">
+      <span class="brand-mark">🌱</span>
+      <span>Share<span class="brand-accent">A</span>Meal<small>Save food. Share hope.</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home" onclick="showPage('home')">Home</a>
+      <a href="#donate" onclick="showPage('donate')">Donate Food</a>
+      <a href="#available" onclick="showPage('available')">Available Food</a>
+      <a href="#about" onclick="showPage('about')">About</a>
+    </nav>
+    <button class="nav-cta" onclick="showPage('donate')">Donate now</button>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">A little food can make a big difference</span>
+          <h1>Good food deserves<br><em>a second chance.</em></h1>
+          <p>Connect people with surplus food to NGOs and volunteers who can get it to someone who needs it. Reduce food waste, one meal at a time.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showPage('donate')">Donate surplus food <span>→</span></button>
+            <button class="btn btn-light" onclick="showPage('available')">Find donations</button>
+          </div>
+          <div class="hero-note"><span class="live-dot"></span> A community-powered food sharing demo</div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a bowl of food">
+          <div class="sun-shape"></div>
+          <div class="art-leaf leaf-one">✦</div><div class="art-leaf leaf-two">✦</div>
+          <div class="food-bowl"><div class="food">🥗</div><div class="bowl-heart">♥</div></div>
+          <div class="art-caption">Share food.<br><b>Spread kindness.</b></div>
+          <div class="floating-card"><span>♻️</span><div><b>Waste less</b><small>Feed more people</small></div></div>
+        </div>
+      </div>
+
+      <section class="stats">
+        <div><strong id="statDonations">0</strong><span>Donations posted</span></div>
+        <div><strong id="statAvailable">0</strong><span>Available to accept</span></div>
+        <div><strong id="statCompleted">0</strong><span>Deliveries completed</span></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading"><span class="eyebrow">How it works</span><h2>Four simple steps. <em>One shared goal.</em></h2><p>Our simple process helps surplus food reach nearby communities.</p></div>
+        <div class="steps">
+          <article class="step-card"><div class="step-icon">🍲</div><span class="step-number">01</span><h3>Donor posts food</h3><p>Add the food type, quantity, pickup location and collection time.</p></article>
+          <article class="step-card"><div class="step-icon">🏠</div><span class="step-number">02</span><h3>NGO accepts</h3><p>An NGO reviews the details and accepts a suitable donation.</p></article>
+          <article class="step-card"><div class="step-icon">🛵</div><span class="step-number">03</span><h3>Volunteer collects</h3><p>A volunteer picks up the food and takes it to the NGO.</p></article>
+          <article class="step-card"><div class="step-icon">💚</div><span class="step-number">04</span><h3>Delivery confirmed</h3><p>The handover is marked complete so everyone can track progress.</p></article>
+        </div>
+      </section>
+
+      <section class="impact-banner">
+        <div><span class="eyebrow">Small actions, meaningful impact</span><h2>Have extra food?<br><em>Someone can use it.</em></h2><p>Share safe, fresh surplus food instead of throwing it away.</p></div>
+        <button class="btn btn-white" onclick="showPage('donate')">Post a donation →</button>
+      </section>
+    </section>
+
+    <section id="donate" class="page">
+      <div class="page-heading"><span class="eyebrow">For food donors</span><h1>Post a food <em>donation</em></h1><p>Tell the community what food is available and when it can be collected.</p></div>
+      <div class="form-layout">
+        <form id="donationForm" class="panel form-panel">
+          <div class="form-title"><span class="round-icon">🍽️</span><div><h2>Donation details</h2><p>Fields marked * are required.</p></div></div>
+          <label>Food type *<select id="foodType" required><option value="">Choose food type</option><option>Cooked meals</option><option>Packaged food</option><option>Fruits & vegetables</option><option>Bakery items</option><option>Groceries</option></select></label>
+          <div class="form-row">
+            <label>Quantity *<input id="quantity" required placeholder="e.g. 25 meals" /></label>
+            <label>Prepared / expiry time *<input id="expiry" type="datetime-local" required /></label>
+          </div>
+          <label>Pickup location *<input id="location" required placeholder="Street, area or landmark" /></label>
+          <div class="form-row">
+            <label>Pickup window *<input id="pickup" required placeholder="e.g. 12:00 PM – 2:00 PM" /></label>
+            <label>Donor name *<input id="donor" required placeholder="Your name / organisation" /></label>
+          </div>
+          <label>Food details<textarea id="details" rows="3" placeholder="Describe the food, packing and any important information."></textarea></label>
+          <label class="check-label"><input id="safeFood" type="checkbox" required /> I confirm that this food is safe, fresh and suitable for donation.</label>
+          <button class="btn btn-primary full-width" type="submit">Publish donation <span>→</span></button>
+          <p class="form-message" id="donationMessage" role="status"></p>
+        </form>
+        <aside class="side-note">
+          <div class="note-illustration">🥬</div><h3>Before you donate</h3>
+          <ul><li>Donate food that is safe and fit to eat.</li><li>Use clean, sealed food-grade containers.</li><li>Share accurate quantity and timing.</li><li>Keep food at a safe temperature.</li></ul>
+          <div class="tip-box">♻️ <span><b>Good to know</b><small>This is a front-end demonstration. Your sample donations are saved in this browser.</small></span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="available" class="page">
+      <div class="page-heading"><span class="eyebrow">Community food board</span><h1>Available <em>donations</em></h1><p>Review posted food donations and manage the next step in the journey.</p></div>
+      <div class="toolbar">
+        <div class="filter-wrap"><span>⌕</span><input id="searchInput" placeholder="Search food or location..." /></div>
+        <select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option value="Available">Available</option><option value="Accepted">Accepted</option><option value="Pickup confirmed">Pickup confirmed</option><option value="Delivered">Delivered</option><option value="Rejected">Rejected</option></select>
+      </div>
+      <div id="donationList" class="donation-grid"></div>
+      <div id="emptyState" class="empty-state" hidden><div>🥣</div><h3>No donations found</h3><p>Try another search or post the first donation.</p><button class="btn btn-primary" onclick="showPage('donate')">Post a donation</button></div>
+    </section>
+
+    <section id="about" class="page">
+      <div class="page-heading"><span class="eyebrow">Why ShareAMeal?</span><h1>Less waste. <em>More care.</em></h1><p>Food waste is a community challenge. Sharing surplus food is one practical way to help.</p></div>
+      <div class="about-grid">
+        <article class="about-card"><div>🌍</div><h3>Reduce food waste</h3><p>Make better use of surplus food that might otherwise be discarded.</p></article>
+        <article class="about-card"><div>🤝</div><h3>Connect communities</h3><p>Bring donors, NGOs and volunteers together in one simple workflow.</p></article>
+        <article class="about-card"><div>💚</div><h3>Support people</h3><p>Help community organisations access food for people they serve.</p></article>
+      </div>
+      <div class="workflow-panel"><h2>Donation workflow</h2><div class="workflow-line"><span>Donor posts</span><b>→</b><span>NGO accepts</span><b>→</b><span>Volunteer collects</span><b>→</b><span>Delivery confirmed</span></div><p>For this prototype, the workflow is simulated locally in your browser. A real deployment would need user accounts, a secure database, notifications and verified food-safety processes.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#" onclick="showPage('home');return false;"><span class="brand-mark">🌱</span><span>Share<span class="brand-accent">A</span>Meal<small>Save food. Share hope.</small></span></a><p>Made for a more thoughtful food-sharing community.</p><span>© 2026 ShareAMeal</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
